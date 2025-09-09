@@ -1,6 +1,6 @@
 import TransactionCard from '../TransactionCard/TransactionCard'
 
-import Modal from '../../Utils/Modal/Modal'
+import Modal from "../../Utils/Modal/Modal"; 
 import ExpenseForm from '../Forms/ExpenseForm/ExpenseForm'
 import { useEffect, useState } from 'react'
 import Pagination from '../Pagination/Pagination'
@@ -47,7 +47,7 @@ function TransactionList({ transactions, title, editTransactions, balance, setBa
             setCurrentPage(prev => prev - 1)
         }
 
-    }, [totalPages])
+    }, [totalPages, currentPage])
 
     return (
         <div>

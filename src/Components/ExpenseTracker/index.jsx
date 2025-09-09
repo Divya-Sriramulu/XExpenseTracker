@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Card from "./Card/Card";
 import TransactionList from "./TransactionList/TransactionList";
 import ExpenseForm from "./Forms/ExpenseForm/ExpenseForm";
@@ -11,16 +11,11 @@ function ExpenseTracker() {
   const [balance, setBalance] = useState(0);
   const [expense, setExpense] = useState(0);
   const [expenseList, setExpenseList] = useState([]);
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useRef(false); // ✅ useRef instead of state
   const [isOpenExpense, setIsOpenExpense] = useState(false);
   const [isOpenBalance, setIsOpenBalance] = useState(false);
 
   const [categorySpends, setCategorySpends] = useState({
-    food: 0,
-    entertainment: 0,
-    travel: 0,
-  });
-  const [categoryCount, setCategoryCount] = useState({
     food: 0,
     entertainment: 0,
     travel: 0,
@@ -37,13 +32,13 @@ function ExpenseTracker() {
     }
 
     const items = JSON.parse(localStorage.getItem("expenses"));
-
     setExpenseList(items || []);
-    setIsMounted(true);
+
+    isMounted.current = true; // ✅ set ref value instead of state
   }, []);
 
   useEffect(() => {
-    if (expenseList.length > 0 || isMounted) {
+    if (expenseList.length > 0 || isMounted.current) {
       localStorage.setItem("expenses", JSON.stringify(expenseList));
     }
 
@@ -62,20 +57,14 @@ function ExpenseTracker() {
     let foodSpends = 0,
       entertainmentSpends = 0,
       travelSpends = 0;
-    let foodCount = 0,
-      entertainmentCount = 0,
-      travelCount = 0;
 
     expenseList.forEach((item) => {
-      if (item.category == "food") {
+      if (item.category === "food") {
         foodSpends += Number(item.price);
-        foodCount++;
-      } else if (item.category == "entertainment") {
+      } else if (item.category === "entertainment") {
         entertainmentSpends += Number(item.price);
-        entertainmentCount++;
-      } else if (item.category == "travel") {
+      } else if (item.category === "travel") {
         travelSpends += Number(item.price);
-        travelCount++;
       }
     });
 
@@ -84,28 +73,22 @@ function ExpenseTracker() {
       travel: travelSpends,
       entertainment: entertainmentSpends,
     });
-
-    setCategoryCount({
-      food: foodCount,
-      travel: travelCount,
-      entertainment: entertainmentCount,
-    });
   }, [expenseList]);
 
   useEffect(() => {
-    if (isMounted) {
+    if (isMounted.current) {
       localStorage.setItem("balance", balance);
     }
   }, [balance]);
 
   return (
     <div className="bg-[var(--primary-bg-color)] p-6 min-h-screen md:p-6">
-      <h1 className="text-white mb-2 md:mb-2 text-2xl md:text-3xl font-bold  md:text-left">
+      <h1 className="text-white mb-2 md:mb-2 text-2xl md:text-3xl font-bold md:text-left">
         Expense Tracker
       </h1>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 p-4 md:p-12 bg-[#626262] rounded-[10px] shadow-md mb-8">
-        <Card 
+        <Card
           title="Wallet Balance"
           money={balance}
           buttonText="+ Add Income"
