@@ -32,8 +32,8 @@ function TransactionList({ transactions, title, editTransactions, balance, setBa
 
     useEffect(() => {
 
-        const startIndex = (currentPage - 1) * maxRecords
-        const endIndex = Math.min(currentPage * maxRecords, transactions.length)
+        const startIndex = (currentPage - 1) * maxRecords;
+        const endIndex = Math.min(currentPage * maxRecords, transactions.length);
 
         setCurrentTransactions([...transactions].slice(startIndex, endIndex))
         setTotalPages(Math.ceil(transactions.length / maxRecords))
@@ -47,7 +47,7 @@ function TransactionList({ transactions, title, editTransactions, balance, setBa
             setCurrentPage(prev => prev - 1)
         }
 
-    }, [totalPages, currentPage])
+    }, [totalPages])
 
     return (
         <div>

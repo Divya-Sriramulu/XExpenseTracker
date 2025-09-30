@@ -4,7 +4,7 @@ import { useSnackbar } from 'notistack';
 
 function AddBalanceForm({ setIsOpen, setBalance }) {
 
-    const [amount, setAmount] = useState('')
+    const [amount, setAmount] = useState('');
     const { enqueueSnackbar } = useSnackbar();
 
     const handleFormSubmit = (e) => {
